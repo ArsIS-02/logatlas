@@ -416,23 +416,7 @@ sudo firewall-cmd --add-port=8484/tcp --permanent && sudo firewall-cmd --reload
 
 ## Как это устроено
 
-```mermaid
-flowchart LR
-  A["Архив или файлы<br/>tar, zip, gz, bz2, xz"] --> B["Распаковка<br/>и определение формата"]
-  B --> M["macOS<br/>unified log, syslog,<br/>launchd, pmset, wifi"]
-  B --> W["Windows<br/>EVTX, XML, JSON, CSV"]
-  B --> L["Linux<br/>auditd, journald, secure"]
-  B --> G["Любой текст<br/>со временем, JSON-lines"]
-  M --> N["Нормализация:<br/>время, категория,<br/>действие, объект"]
-  W --> N
-  L --> N
-  G --> N
-  N --> D[("SQLite —<br/>отдельная база<br/>на каждый сбор")]
-  D --> R["Правила<br/>обнаружения"]
-  D --> API["API<br/>Starlette"]
-  R --> API
-  API --> UI["Веб-интерфейс<br/>d3"]
-```
+![Конвейер разбора журналов](docs/diagram/architecture.png)
 
 - **Бэкенд** — Python 3.12, Starlette, Uvicorn, SQLite. Никаких внешних баз и очередей.
 - **Фронтенд** — без сборки: ES-модули, d3 и d3-sankey, шрифты Inter и DejaVu Sans Mono лежат в репозитории.
